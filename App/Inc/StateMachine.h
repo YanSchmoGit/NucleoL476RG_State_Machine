@@ -37,15 +37,36 @@ typedef struct {
 } state_def_t;
 
 
+// ##### STATE Functions #####
+
+// STATE: Idle
 state_name_t entry_IDLE();
 state_name_t action_IDLE(state_event_t evt);
 state_name_t next_IDLE();
 
+// STATE: Insert coin
 state_name_t entry_INSERT_COIN();
 state_name_t action_INSERT_COIN(state_event_t evt);
 state_name_t next_INSERT_COIN();
 
-void StateMachineFlow( state_def_t *state_table, state_machine_t *state_machine, state_event_t evt );
+// STATE: Check balance
+state_name_t entry_CHECK_BALANCE();
+state_name_t action_CHECK_BALANCE(state_event_t evt);
+state_name_t next_CHECK_BALANCE();
 
+// STATE: Deliver beverage
+state_name_t entry_DELIVER_BEVERAGE();
+state_name_t action_DELIVER_BEVERAGE(state_event_t evt);
+state_name_t next_DELIVER_BEVERAGE();
+
+// STATE: Error
+state_name_t entry_ERROR();
+state_name_t action_ERROR(state_event_t evt);
+state_name_t next_ERROR();
+
+
+void StateMachineFlow( state_def_t *state_table, state_machine_t *state_machine, state_event_t evt);
+
+char* ShowStateString(state_machine_t *state_machine);
 
 #endif //NUCLEOL476RG_STATEMACHINE_STATEMACHINE_H

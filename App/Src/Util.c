@@ -14,3 +14,19 @@ void DeleteString(char* str)
         str[i] = 0;
     }
 }
+
+
+uint8_t CompareString(char* stringBuffer, char* stringCheck)
+{
+    while (*stringCheck != '\0')
+    {
+        if (*stringBuffer != *stringCheck)
+        {
+            return 0;
+        }
+
+        stringBuffer++;
+        stringCheck++;
+    };
+    return 1;
+}
